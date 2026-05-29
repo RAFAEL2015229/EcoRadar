@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ecoradar/main.dart'; // Certifique-se de que o nome do package corresponde ao seu pubspec.yaml
+
+void main() {
+  // Teste Integrado com base na Aula 15
+  // Verifica a interação entre a UI, o gerenciamento de estado e a API externa.
+  testWidgets('Deve realizar login, abrir o mural e exibir a lista da API', (WidgetTester tester) async {
+    // 1. Constrói o aplicativo
+    await tester.pumpWidget(const MyApp());
+
+    // 2. Verifica se a tela inicial é a de Login
+    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('EcoRadar'), findsWidgets);
+
+    // 3. Preenche os campos de e-mail e senha
+    await tester.enterText(find.byType(TextField).first, 'teste@ecoradar.com');
+    await tester.enterText(find.byType(TextField).last, 'senha123');
+
+    // 4. Toca no botão de entrar e aguarda o tempo do "loading" simulado
+    await tester.tap(find.text('Entrar'));
+    await tester.pump(const Duration(seconds: 2)); // Aguarda a simulação de rede
+    await tester.pumpAndSettle(); // Aguarda as animações de navegação terminarem
+
+    // 5. Verifica se chegou na tela Principal (Home)
+    expect(find.text('O que há de novo no mundo Eco'), findsOneWidget);
+
+    // 6. Abre o Menu Lateral (Drawer)
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+
+    // 7. Toca na opção "Mural da Comunidade"
+    expect(find.text('Mural da Comunidade'), findsWidgets);
+    await tester.tap(find.text('Mural da Comunidade').last);
+    await tester.pumpAndSettle();
+
+    // 8. Simula a espera da resposta da API (Conforme Passo 4 da Aula 15)
+    // A API jsonplaceholder demora um pouco para responder.
+    await tester.pump(const Duration(seconds: 3));
+
+    // 9. Verifica se a ListView foi renderizada com os itens da API
+    expect(find.byType(ListView), findsWidgets);
+    
+    // 10. Verifica se os Cards das postagens estão visíveis
+    expect(find.byType(Card), findsWidgets);
+  });
+}

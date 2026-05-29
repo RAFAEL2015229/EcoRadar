@@ -1,35 +1,31 @@
-name: helloworld
-description: A new Flutter project.
+name: ecoradar
+description: "Aplicativo EcoRadar para monitoramento de pontos ecológicos e sustentabilidade comunitária."
 publish_to: 'none'
 
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.0.0
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
   provider: ^6.1.2
+  google_maps_flutter: ^2.5.3
+  google_generative_ai: ^0.2.2
+  sensors_plus: ^5.0.1
+  http: ^1.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-
+  flutter_lints: ^3.0.0
+  # Resolvendo o conflito de versões sugerido pelo compilador do Flutter
+  build_runner: ^2.4.9
+  bdd_widget_test: ^2.1.3
+  
 flutter:
   uses-material-design: true
+
   assets:
     - assets/images/ecoradar.PNG
-    
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
